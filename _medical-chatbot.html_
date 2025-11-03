@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Chat Bot</title>
+  <style>
+    body { background: #eaf6f6; font-family: Arial, sans-serif; }
+    .chat-container {
+      width: 400px; margin: 40px auto; background: #fff; border-radius: 8px;
+      box-shadow: 0 0 14px #bbb; display: flex; flex-direction: column; height: 600px;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #3a99d8; color: #fff; padding: 18px; text-align: center;
+      font-size: 1.3em; letter-spacing: 1px;
+    }
+    .chat-body {
+      flex: 1 1 auto; padding: 16px; overflow-y: auto; display: flex; flex-direction: column;
+      gap: 10px;
+    }
+    .chat-msg {
+      max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 1em;
+      line-height: 1.4; word-break: break-word;
+    }
+    .user-msg { align-self: flex-end; background: #3a99d8; color: white; }
+    .bot-msg { align-self: flex-start; background: #eaf5fb; color: #222; }
+    .chat-footer {
+      display: flex; border-top: 1px solid #d3eaea; background: #fbfbfb;
+    }
+    .chat-input {
+      flex: 1; padding: 14px 12px; font-size: 1em; border: none; outline: none;
+      background: transparent;
+    }
+    .chat-send {
+      background: #3a99d8; color: #fff; border: none; padding: 0 24px;
+      cursor: pointer; font-size: 1em;
+      border-radius: 0 0 8px 0;
+      transition: background 0.18s;
+    }
+    .chat-send:hover { background: #347fba; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">Medical Chat Bot</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+      <input id="chatInput" class="chat-input" placeholder="Type your medical question..." autocomplete="off">
+      <button id="chatSend" class="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    // Simple keyword-based responses (Demo)
+    function getBotResponse(message) {
+      const msg = message.toLowerCase();
+      if (msg.includes('headache')) {
+        return "Headaches are often caused by stress, dehydration, or fatigue. If your headache is severe or persistent, consider consulting a healthcare professional.";
+      } else if (msg.includes('fever')) {
+        return "A fever is a common symptom of infection. Stay hydrated and rest. If your fever exceeds 39°C (102°F) or lasts more than 3 days, see a doctor.";
+      } else if (msg.includes('covid')) {
+        return "COVID-19 symptoms include fever, cough, fatigue, and difficulty breathing. If you suspect you have COVID-19, get tested and isolate yourself.";
+      } else if (msg.includes('cough')) {
+        return "Coughing can be due to allergies, colds, or infections. If your cough is severe or lasts more than two weeks, consult a healthcare provider.";
+      } else if (msg.includes('cold')) {
+        return "The common cold usually resolves in a week. Rest, drink fluids, and manage symptoms. See your doctor if you have trouble breathing or chest pain.";
+      } else if (msg.includes('thanks')) {
+        return "You're welcome! Feel free to ask more health-related questions.";
+      } else if (msg.includes('chest pain')) {
+        return "Chest pain may be serious. If you have severe or persistent chest pain, or pain radiating to your arm/jaw, seek immediate medical attention.";
+      } else {
+        return "I'm a virtual assistant and not a substitute for professional medical advice. For specific health concerns, consult a qualified healthcare provider.";
+      }
+    }
+
+    // Add message to the chat
+    function addMessage(message, sender) {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}-msg`;
+      div.innerText = message;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Send user message and bot response
+    function handleSend() {
+      const userMsg = chatInput.value.trim();
+      if (!userMsg) return;
+      addMessage(userMsg, 'user');
+      chatInput.value = '';
+      setTimeout(() => {
+        const botReply = getBotResponse(userMsg);
+        addMessage(botReply, 'bot');
+      }, 600);
+    }
+
+    chatSend.onclick = handleSend;
+    chatInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSend();
+    });
+
+    // Initial greeting
+    window.onload = () => {
+      addMessage("Hello! 👋 I'm your medical assistant bot. How can I help you today?", 'bot');
+    };
+  </script>
+</body>
+</html>
